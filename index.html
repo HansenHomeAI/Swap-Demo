@@ -377,10 +377,10 @@
 
 <div class="menu-container" id="menuContainer">
     <div id="detailsButton" class="menu-button">
-        <img src="https://raw.githubusercontent.com/HansenHomeAI/FigmaSVGButtons/main/DetailsIconDefault.svg" alt="Details" draggable="false">
+        <img src="assets/shared-icons/FigmaSVGButtons/DetailsIconDefault.svg" alt="Details" draggable="false">
     </div>
     <div id="fullscreenButton" class="menu-button">
-        <img src="https://raw.githubusercontent.com/HansenHomeAI/FigmaSVGButtons/main/FullScreenIconDefault.svg" alt="Fullscreen" draggable="false">
+        <img src="assets/shared-icons/FigmaSVGButtons/FullScreenIconDefault.svg" alt="Fullscreen" draggable="false">
     </div>
 </div>
 
@@ -551,7 +551,7 @@ One of the premier estates within Wolf Creek Ranch, esteemed for its flat lot, m
     function openDetails() {
         isDetailsOpen = true;
         detailsBox.classList.add('show');
-        animateIconChange(detailsButton.querySelector('img'), 'https://raw.githubusercontent.com/HansenHomeAI/FigmaSVGButtons/main/Close2IconDefault.svg');
+        animateIconChange(detailsButton.querySelector('img'), 'assets/shared-icons/FigmaSVGButtons/Close2IconDefault.svg');
         overlay.classList.add('active');
         updateScrollbar();
     }
@@ -559,17 +559,17 @@ One of the premier estates within Wolf Creek Ranch, esteemed for its flat lot, m
     function closeDetails() {
         isDetailsOpen = false;
         detailsBox.classList.remove('show');
-        animateIconChange(detailsButton.querySelector('img'), 'https://raw.githubusercontent.com/HansenHomeAI/FigmaSVGButtons/main/DetailsIconDefault.svg');
+        animateIconChange(detailsButton.querySelector('img'), 'assets/shared-icons/FigmaSVGButtons/DetailsIconDefault.svg');
         overlay.classList.remove('active');
     }
 
     detailsButton.addEventListener('mouseup', () => {
         const img = detailsButton.querySelector('img');
         if (isDetailsOpen) {
-            animateIconChange(img, 'https://raw.githubusercontent.com/HansenHomeAI/FigmaSVGButtons/main/DetailsIconDefault.svg');
+            animateIconChange(img, 'assets/shared-icons/FigmaSVGButtons/DetailsIconDefault.svg');
             closeDetails();
         } else {
-            animateIconChange(img, 'https://raw.githubusercontent.com/HansenHomeAI/FigmaSVGButtons/main/Close2IconDefault.svg');
+            animateIconChange(img, 'assets/shared-icons/FigmaSVGButtons/Close2IconDefault.svg');
             openDetails();
         }
     });
@@ -579,14 +579,14 @@ One of the premier estates within Wolf Creek Ranch, esteemed for its flat lot, m
         let newSrc;
         if (document.fullscreenElement) {
             await document.exitFullscreen().catch(() => {});
-            newSrc = 'https://raw.githubusercontent.com/HansenHomeAI/FigmaSVGButtons/main/FullScreenIconDefault.svg';
+            newSrc = 'assets/shared-icons/FigmaSVGButtons/FullScreenIconDefault.svg';
         } else {
             try {
                 await document.documentElement.requestFullscreen();
-                newSrc = 'https://raw.githubusercontent.com/HansenHomeAI/FigmaSVGButtons/main/MinimizeIconDefault.svg';
+                newSrc = 'assets/shared-icons/FigmaSVGButtons/MinimizeIconDefault.svg';
             } catch (err) {
                 console.error(`Error: ${err.message} (${err.name})`);
-                newSrc = 'https://raw.githubusercontent.com/HansenHomeAI/FigmaSVGButtons/main/FullScreenIconDefault.svg';
+                newSrc = 'assets/shared-icons/FigmaSVGButtons/FullScreenIconDefault.svg';
             }
         }
         animateIconChange(img, newSrc);
@@ -595,9 +595,9 @@ One of the premier estates within Wolf Creek Ranch, esteemed for its flat lot, m
     function updateFullscreenIcon() {
         const img = fullscreenButton.querySelector('img');
         if (document.fullscreenElement) {
-            animateIconChange(img, 'https://raw.githubusercontent.com/HansenHomeAI/FigmaSVGButtons/main/MinimizeIconDefault.svg');
+            animateIconChange(img, 'assets/shared-icons/FigmaSVGButtons/MinimizeIconDefault.svg');
         } else {
-            animateIconChange(img, 'https://raw.githubusercontent.com/HansenHomeAI/FigmaSVGButtons/main/FullScreenIconDefault.svg');
+            animateIconChange(img, 'assets/shared-icons/FigmaSVGButtons/FullScreenIconDefault.svg');
         }
     }
 
